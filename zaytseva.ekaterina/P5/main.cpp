@@ -19,7 +19,8 @@ int main()
 {
   const size_t size = 3;
   zaytseva::Shape* array[size] = {nullptr, nullptr, nullptr};
-  try {
+  try
+  {
     const double rw = 5.0;
     const double rh = 3.0;
     const zaytseva::point_t rp = {1.0, 1.0};
@@ -31,23 +32,29 @@ int main()
     array[0] = new zaytseva::Rectangle(rw, rh, rp);
     array[1] = new zaytseva::Circle(cr, cp);
     array[2] = new zaytseva::Bubble(bcc, br, bp);
-  } catch (const std::exception& e) {
+  }
+  catch (const std::exception& e)
+  {
     std::cerr << e.what() << '\n';
     return 1;
   }
   zaytseva::point_t p = {0.0, 0.0};
   double k = 0;
   std::cout << "Enter x,y and k:\n";
-  if (!(std::cin >> p.x >> p.y >> k)) {
+  if (!(std::cin >> p.x >> p.y >> k))
+  {
     std::cerr << "Invalid input\n";
-    for (size_t i = 0; i < size; i++) {
+    for (size_t i = 0; i < size; ++i)
+    {
       delete array[i];
     }
     return 1;
   }
-  if (k <= 0.0) {
+  if (k <= 0.0)
+  {
     std::cerr << "The coefficient k must be positive\n";
-    for (size_t i = 0; i < size; i++) {
+    for (size_t i = 0; i < size; ++i)
+    {
       delete array[i];
     }
     return 1;
@@ -57,7 +64,8 @@ int main()
   zaytseva::transformFigures(array, size, p, k);
   std::cout << "After: \n";
   zaytseva::showFigures(array, size);
-  for (size_t i = 0; i < size; i++) {
+  for (size_t i = 0; i < size; ++i)
+  {
     delete array[i];
   }
   return 0;
@@ -72,7 +80,8 @@ namespace zaytseva
     double max_x = 0.0;
     double min_y = 0.0;
     double max_y = 0.0;
-    for (size_t i = 0; i < n; i++) {
+    for (size_t i = 0; i < n; ++i)
+    {
       const double area = arr[i]->getArea();
       const rectangle_t rec = arr[i]->getFrameRect();
       std::cout << "Shape " << i + 1 << ": area: " << area << "\n";
@@ -82,12 +91,15 @@ namespace zaytseva
       const double r = rec.pos.x + rec.width / 2;
       const double sn = rec.pos.y - rec.height / 2;
       const double sv = rec.pos.y + rec.height / 2;
-      if (i == 0) {
+      if (i == 0)
+      {
         min_x = l;
         max_x = r;
         min_y = sn;
         max_y = sv;
-      } else {
+      }
+      else
+      {
         min_x = std::min(min_x, l);
         max_x = std::max(max_x, r);
         min_y = std::min(min_y, sn);
@@ -109,7 +121,8 @@ namespace zaytseva
 
   void transformFigures(Shape** arr, size_t n, const point_t& p, double k)
   {
-    for (size_t i = 0; i < n; i++) {
+    for (size_t i = 0; i < n; ++i)
+    {
       transformFigure(arr[i], p, k);
     }
   }

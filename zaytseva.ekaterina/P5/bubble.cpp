@@ -8,7 +8,7 @@ namespace
 
 namespace zaytseva
 {
-  Bubble::Bubble(const point_t& circle_center, double radius, const point_t& pos) :
+  Bubble::Bubble(const point_t& circle_center, double radius, const point_t& pos):
     circle_center_(circle_center),
     radius_(radius),
     pos_(pos)
@@ -32,7 +32,7 @@ namespace zaytseva
   }
   rectangle_t Bubble::getFrameRect() const
   {
-    return { 2 * radius_, 2 * radius_, circle_center_ };
+    return {2 * radius_, 2 * radius_, circle_center_};
   }
   void Bubble::move(const point_t& p)
   {
@@ -49,7 +49,7 @@ namespace zaytseva
   {
     if (k <= 0.0)
     {
-      throw std::invalid_argument("Bubble: invalid koef");
+      throw std::invalid_argument("Invalid koef");
     }
     circle_center_.x = pos_.x + (circle_center_.x - pos_.x) * k;
     circle_center_.y = pos_.y + (circle_center_.y - pos_.y) * k;

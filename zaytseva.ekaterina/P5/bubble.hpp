@@ -5,7 +5,7 @@
 
 namespace zaytseva
 {
-  class Bubble : public Shape
+  class Bubble: public Shape
   {
   private:
     point_t circle_center_;

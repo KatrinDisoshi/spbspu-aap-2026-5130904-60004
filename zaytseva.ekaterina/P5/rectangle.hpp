@@ -5,7 +5,7 @@
 
 namespace zaytseva
 {
-  class Rectangle : public Shape
+  class Rectangle: public Shape
   {
   private:
     rectangle_t rect_;

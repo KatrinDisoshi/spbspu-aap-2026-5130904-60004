@@ -8,7 +8,7 @@ namespace
 
 namespace zaytseva
 {
-  Circle::Circle(double r, const point_t& p) :
+  Circle::Circle(double r, const point_t& p):
     radius_(r),
     pos_(p)
   {
@@ -23,7 +23,7 @@ namespace zaytseva
   }
   rectangle_t Circle::getFrameRect() const
   {
-    return { 2 * radius_, 2 * radius_, pos_ };
+    return {2 * radius_, 2 * radius_, pos_};
   }
   void Circle::move(const point_t& p)
   {

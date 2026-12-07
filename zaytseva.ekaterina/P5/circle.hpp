@@ -5,7 +5,7 @@
 
 namespace zaytseva
 {
-  class Circle : public Shape
+  class Circle: public Shape
   {
   private:
     double radius_;
