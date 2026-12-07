@@ -40,6 +40,6 @@ namespace zaytseva
     {
       throw std::invalid_argument("Invalid coefficient");
     }
-  radius_ *= k;
+    radius_ *= k;
   }
 }
