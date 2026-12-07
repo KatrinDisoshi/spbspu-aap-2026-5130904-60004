@@ -17,8 +17,8 @@ namespace zaytseva
 
 int main()
 {
-  const std::size_t size = 5;
-  zaytseva::Shape* array[size] = { nullptr, nullptr, nullptr, nullptr, nullptr };
+  const std::size_t size = 3;
+  zaytseva::Shape* array[size] = { nullptr, nullptr, nullptr };
   try
   {
     array[0] = new zaytseva::Rectangle(5.0, 3.0, { 1.0, 1.0 });
