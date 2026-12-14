@@ -1,0 +1,28 @@
+#ifndef SHAPE_HPP
+#define SHAPE_HPP
+
+#include "base-types.hpp"
+
+namespace skiruta
+{
+  class Shape
+  {
+  public:
+    virtual double getArea() const = 0;
+    virtual rectangle_t getFrameRect() const = 0;
+    virtual void move(point_t p) = 0;
+    virtual void move(double dx, double dy) = 0;
+    virtual void scale(double factor) = 0;
+    virtual Shape *clone() const = 0;
+    virtual ~Shape() = default;
+
+  protected:
+    Shape() = default;
+    Shape(const Shape &) = default;
+    Shape(Shape &&) noexcept = default;
+    Shape &operator=(const Shape &) = default;
+    Shape &operator=(Shape &&) noexcept = default;
+  };
+}
+
+#endif
