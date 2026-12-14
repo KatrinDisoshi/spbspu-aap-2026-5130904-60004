@@ -67,8 +67,8 @@ namespace zaytseva
 {
   void printFrame(const rectangle_t& r)
   {
-    std::cout << "width = " << r.width << ", height = " << r.height
-              << ", center = (" << r.pos.x << ", " << r.pos.y << ")\n";
+    std::cout << "width= " << r.width << ", height= " << r.height << "\n";
+    std::cout << "center= (" << r.pos.x << ", " << r.pos.y << ")\n";
   }
 
   void displayOne(const Shape& s, std::size_t idx)
