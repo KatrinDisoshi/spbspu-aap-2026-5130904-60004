@@ -3,6 +3,11 @@
 #include <stdexcept>
 #include <utility>
 
+namespace
+{
+  const double TWO = 2.0;
+}
+
 namespace zaytseva
 {
   CompositeShape::CompositeShape() noexcept:
@@ -16,7 +21,7 @@ namespace zaytseva
   {
     if (other.count_ > 0)
     {
-      figures_ = new Shape * [other.count_];
+      figures_ = new Shape*[other.count_];
       try
       {
         for (std::size_t i = 0; i < other.count_; ++i)
@@ -87,24 +92,24 @@ namespace zaytseva
       return {0.0, 0.0, {0.0, 0.0}};
     }
 
-    rectangle_t first = figures_[0]->getFrameRect();
-    double left = first.pos.x - first.width / 2.0;
-    double right = first.pos.x + first.width / 2.0;
-    double top = first.pos.y + first.height / 2.0;
-    double bottom = first.pos.y - first.height / 2.0;
+    const rectangle_t first = figures_[0]->getFrameRect();
+    double left = first.pos.x - first.width / TWO;
+    double right = first.pos.x + first.width / TWO;
+    double top = first.pos.y + first.height / TWO;
+    double bottom = first.pos.y - first.height / TWO;
 
     for (std::size_t i = 1; i < count_; ++i)
     {
-      rectangle_t current = figures_[i]->getFrameRect();
-      left = std::min(left, current.pos.x - current.width / 2.0);
-      right = std::max(right, current.pos.x + current.width / 2.0);
-      top = std::max(top, current.pos.y + current.height / 2.0);
-      bottom = std::min(bottom, current.pos.y - current.height / 2.0);
+      const rectangle_t current = figures_[i]->getFrameRect();
+      left = std::min(left, current.pos.x - current.width / TWO);
+      right = std::max(right, current.pos.x + current.width / TWO);
+      top = std::max(top, current.pos.y + current.height / TWO);
+      bottom = std::min(bottom, current.pos.y - current.height / TWO);
     }
 
-    double w = right - left;
-    double h = top - bottom;
-    return {w, h, {left + w / 2.0, bottom + h / 2.0}};
+    const double w = right - left;
+    const double h = top - bottom;
+    return {w, h, {left + w / TWO, bottom + h / TWO}};
   }
 
   void CompositeShape::move(const point_t& target)
@@ -115,11 +120,11 @@ namespace zaytseva
     }
   }
 
-  void CompositeShape::move(double shiftX, double shiftY)
+  void CompositeShape::move(double shift_x, double shift_y)
   {
     for (std::size_t i = 0; i < count_; ++i)
     {
-      figures_[i]->move(shiftX, shiftY);
+      figures_[i]->move(shift_x, shift_y);
     }
   }
 
@@ -132,12 +137,12 @@ namespace zaytseva
 
     for (std::size_t i = 0; i < count_; ++i)
     {
-      point_t oldCenter = figures_[i]->getFrameRect().pos;
+      const point_t old_center = figures_[i]->getFrameRect().pos;
       figures_[i]->move(pivot);
-      point_t newCenter = figures_[i]->getFrameRect().pos;
-      double newX = pivot.x + (oldCenter.x - pivot.x) * multiplier;
-      double newY = pivot.y + (oldCenter.y - pivot.y) * multiplier;
-      figures_[i]->move(newX - newCenter.x, newY - newCenter.y);
+      const point_t new_center = figures_[i]->getFrameRect().pos;
+      const double new_x = pivot.x + (old_center.x - pivot.x) * multiplier;
+      const double new_y = pivot.y + (old_center.y - pivot.y) * multiplier;
+      figures_[i]->move(new_x - new_center.x, new_y - new_center.y);
       figures_[i]->scale(multiplier);
     }
   }
@@ -159,27 +164,27 @@ namespace zaytseva
       throw std::out_of_range("Index out of range");
     }
 
-    Shape** newArray = new Shape * [count_ + 1];
+    Shape** const new_array = new Shape*[count_ + 1];
     try
     {
-      newArray[index] = shape.clone();
+      new_array[index] = shape.clone();
     }
     catch (...)
     {
-      delete[] newArray;
+      delete[] new_array;
       throw;
     }
     for (std::size_t i = 0; i < index; ++i)
     {
-      newArray[i] = figures_[i];
+      new_array[i] = figures_[i];
     }
     for (std::size_t i = index; i < count_; ++i)
     {
-      newArray[i + 1] = figures_[i];
+      new_array[i + 1] = figures_[i];
     }
 
     delete[] figures_;
-    figures_ = newArray;
+    figures_ = new_array;
     ++count_;
   }
 

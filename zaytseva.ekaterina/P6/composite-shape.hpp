@@ -19,7 +19,7 @@ namespace zaytseva
     double getArea() const;
     rectangle_t getFrameRect() const;
     void move(const point_t& target);
-    void move(double shiftX, double shiftY);
+    void move(double shift_x, double shift_y);
     void scale(const point_t& pivot, double multiplier);
 
     void pushFront(const Shape& shape);
