@@ -8,6 +8,7 @@
 
 namespace zaytseva
 {
+  void printFrame(const rectangle_t& r);
   void displayOne(const Shape& s, std::size_t idx);
   void displayAll(const CompositeShape& comp);
 }
@@ -64,14 +65,19 @@ int main()
 
 namespace zaytseva
 {
+  void printFrame(const rectangle_t& r)
+  {
+    std::cout << "width = " << r.width << ", height = " << r.height
+              << ", center = (" << r.pos.x << ", " << r.pos.y << ")\n";
+  }
+
   void displayOne(const Shape& s, std::size_t idx)
   {
-    const zaytseva::rectangle_t rect = s.getFrameRect();
-    std::cout << "Shape " << idx + 1 << ":\n"
-              << "Area: " << s.getArea() << "\n"
-              << "Frame: width = " << rect.width
-              << ", height = " << rect.height
-              << ", center = (" << rect.pos.x << ", " << rect.pos.y << ")\n";
+    const rectangle_t rect = s.getFrameRect();
+    std::cout << "Shape " << idx + 1 << ":\n";
+    std::cout << "Area: " << s.getArea() << "\n";
+    std::cout << "Frame: ";
+    printFrame(rect);
   }
 
   void displayAll(const CompositeShape& comp)
@@ -81,10 +87,10 @@ namespace zaytseva
     {
       displayOne(comp.get(i), i);
     }
-    const zaytseva::rectangle_t common = comp.getFrameRect();
+    const rectangle_t common = comp.getFrameRect();
     std::cout << "Total area: " << comp.getArea() << "\n";
-    std::cout << "Total frame: width = " << common.width
-              << ", height = " << common.height
-              << ", center = (" << common.pos.x << ", " << common.pos.y << ")\n\n";
+    std::cout << "Total frame: ";
+    printFrame(common);
+    std::cout << "\n";
   }
 }
