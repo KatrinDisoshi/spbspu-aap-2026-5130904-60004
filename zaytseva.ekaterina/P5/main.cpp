@@ -1,11 +1,11 @@
 #include <iostream>
 #include <algorithm>
 #include <stdexcept>
-#include "base-types.hpp"
-#include "shape.hpp"
-#include "rectangle.hpp"
-#include "circle.hpp"
-#include "bubble.hpp"
+#include "../common/base-types.hpp"
+#include "../common/shape.hpp"
+#include "../common/rectangle.hpp"
+#include "../common/circle.hpp"
+#include "../common/bubble.hpp"
 
 namespace zaytseva
 {

@@ -1,23 +1,23 @@
-#ifndef CIRCLE_HPP
-#define CIRCLE_HPP
+#ifndef RECTANGLE_HPP
+#define RECTANGLE_HPP
 
 #include "shape.hpp"
 
 namespace zaytseva
 {
-  class Circle: public Shape
+  class Rectangle: public Shape
   {
   private:
-    double radius_;
-    point_t pos_;
+    rectangle_t rect_;
 
   public:
-    Circle(double r, const point_t& p);
+    Rectangle(double width, double height, const point_t& pos);
     double getArea() const override;
     rectangle_t getFrameRect() const override;
     void move(const point_t& p) override;
     void move(double dx, double dy) override;
     void scale(double k) override;
+    Shape* clone() const override;
   };
 }
 

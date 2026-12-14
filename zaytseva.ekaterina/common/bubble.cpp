@@ -55,4 +55,8 @@ namespace zaytseva
     circle_center_.y = pos_.y + (circle_center_.y - pos_.y) * k;
     radius_ *= k;
   }
+  Shape* Bubble::clone() const
+  {
+    return new Bubble(*this);
+  }
 }
