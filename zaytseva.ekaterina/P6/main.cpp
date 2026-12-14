@@ -28,11 +28,13 @@ int main()
     const zaytseva::Circle circ(r2, p2);
     const zaytseva::Bubble bub(c3_center, r3, p3);
     zaytseva::CompositeShape comp;
-    comp.pushBack(rect);
-    comp.pushFront(circ);
-    comp.insertAt(1, bub);
+    comp.append(rect);
+    comp.preappend(circ);
+    comp.add(1, bub);
+
     std::cout << "State before scaling\n";
     zaytseva::displayAll(comp);
+
     zaytseva::point_t pivot = {0.0, 0.0};
     double k = 0.0;
     std::cout << "Enter x, y and k: ";
@@ -46,13 +48,15 @@ int main()
       std::cerr << "Error: multiplier must be > 0.\n";
       return 1;
     }
-    comp.scale(pivot, k);
+
     std::cout << "\n";
+    comp.scale(pivot, k);
     std::cout << "State after scaling\n";
     zaytseva::displayAll(comp);
+
     std::cout << "Removing shapes\n";
-    comp.popFront();
-    comp.popBack();
+    comp.dropFirst();
+    comp.dropLast();
     zaytseva::displayAll(comp);
   }
   catch (const std::exception& e)
@@ -67,8 +71,8 @@ namespace zaytseva
 {
   void printFrame(const rectangle_t& r)
   {
-    std::cout << "width= " << r.width << ", height= " << r.height << "\n";
-    std::cout << "center= (" << r.pos.x << ", " << r.pos.y << ")\n";
+    std::cout << "width = " << r.width << ", height = " << r.height << "\n";
+    std::cout << "center = (" << r.pos.x << ", " << r.pos.y << ")\n";
   }
 
   void displayOne(const Shape& s, std::size_t idx)
@@ -82,8 +86,8 @@ namespace zaytseva
 
   void displayAll(const CompositeShape& comp)
   {
-    std::cout << "Total shapes: " << comp.getSize() << "\n";
-    for (std::size_t i = 0; i < comp.getSize(); ++i)
+    std::cout << "Total shapes: " << comp.size() << "\n";
+    for (std::size_t i = 0; i < comp.size(); ++i)
     {
       displayOne(comp.get(i), i);
     }

@@ -22,14 +22,14 @@ namespace zaytseva
     void move(double shift_x, double shift_y);
     void scale(const point_t& pivot, double multiplier);
 
-    void pushFront(const Shape& shape);
-    void pushBack(const Shape& shape);
-    void insertAt(std::size_t index, const Shape& shape);
+    void preappend(const Shape& shape);
+    void append(const Shape& shape);
+    void add(std::size_t index, const Shape& shape);
 
-    Shape& getFirst();
-    const Shape& getFirst() const;
-    Shape& getLast();
-    const Shape& getLast() const;
+    Shape& first();
+    const Shape& first() const;
+    Shape& last();
+    const Shape& last() const;
 
     Shape& at(std::size_t index);
     const Shape& at(std::size_t index) const;
@@ -37,13 +37,13 @@ namespace zaytseva
     Shape& get(std::size_t index) noexcept;
     const Shape& get(std::size_t index) const noexcept;
 
-    void eraseAt(std::size_t index);
-    void popFront();
-    void popBack();
-    void eraseAll() noexcept;
+    void remove(std::size_t index);
+    void dropFirst();
+    void dropLast();
+    void clear() noexcept;
 
-    std::size_t getSize() const noexcept;
-    bool isEmpty() const noexcept;
+    std::size_t size() const noexcept;
+    bool empty() const noexcept;
 
   private:
     Shape** figures_;

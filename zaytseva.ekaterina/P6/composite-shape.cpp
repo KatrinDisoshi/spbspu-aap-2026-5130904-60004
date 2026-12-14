@@ -32,7 +32,7 @@ namespace zaytseva
       }
       catch (...)
       {
-        eraseAll();
+        clear();
         throw;
       }
     }
@@ -61,7 +61,7 @@ namespace zaytseva
   {
     if (this != &other)
     {
-      eraseAll();
+      clear();
       figures_ = other.figures_;
       count_ = other.count_;
       other.figures_ = nullptr;
@@ -72,7 +72,7 @@ namespace zaytseva
 
   CompositeShape::~CompositeShape()
   {
-    eraseAll();
+    clear();
   }
 
   double CompositeShape::getArea() const
@@ -87,16 +87,16 @@ namespace zaytseva
 
   rectangle_t CompositeShape::getFrameRect() const
   {
-    if (isEmpty())
+    if (empty())
     {
       return {0.0, 0.0, {0.0, 0.0}};
     }
 
-    const rectangle_t first = figures_[0]->getFrameRect();
-    double left = first.pos.x - first.width / TWO;
-    double right = first.pos.x + first.width / TWO;
-    double top = first.pos.y + first.height / TWO;
-    double bottom = first.pos.y - first.height / TWO;
+    const rectangle_t first_rect = figures_[0]->getFrameRect();
+    double left = first_rect.pos.x - first_rect.width / TWO;
+    double right = first_rect.pos.x + first_rect.width / TWO;
+    double top = first_rect.pos.y + first_rect.height / TWO;
+    double bottom = first_rect.pos.y - first_rect.height / TWO;
 
     for (std::size_t i = 1; i < count_; ++i)
     {
@@ -147,17 +147,17 @@ namespace zaytseva
     }
   }
 
-  void CompositeShape::pushFront(const Shape& shape)
+  void CompositeShape::preappend(const Shape& shape)
   {
-    insertAt(0, shape);
+    add(0, shape);
   }
 
-  void CompositeShape::pushBack(const Shape& shape)
+  void CompositeShape::append(const Shape& shape)
   {
-    insertAt(count_, shape);
+    add(count_, shape);
   }
 
-  void CompositeShape::insertAt(std::size_t index, const Shape& shape)
+  void CompositeShape::add(std::size_t index, const Shape& shape)
   {
     if (index > count_)
     {
@@ -188,22 +188,22 @@ namespace zaytseva
     ++count_;
   }
 
-  Shape& CompositeShape::getFirst()
+  Shape& CompositeShape::first()
   {
     return at(0);
   }
 
-  const Shape& CompositeShape::getFirst() const
+  const Shape& CompositeShape::first() const
   {
     return at(0);
   }
 
-  Shape& CompositeShape::getLast()
+  Shape& CompositeShape::last()
   {
     return at(count_ - 1);
   }
 
-  const Shape& CompositeShape::getLast() const
+  const Shape& CompositeShape::last() const
   {
     return at(count_ - 1);
   }
@@ -236,7 +236,7 @@ namespace zaytseva
     return *figures_[index];
   }
 
-  void CompositeShape::eraseAt(std::size_t index)
+  void CompositeShape::remove(std::size_t index)
   {
     if (index >= count_)
     {
@@ -251,27 +251,27 @@ namespace zaytseva
     figures_[count_] = nullptr;
     if (count_ == 0)
     {
-      eraseAll();
+      clear();
     }
   }
 
-  void CompositeShape::popFront()
+  void CompositeShape::dropFirst()
   {
     if (count_ > 0)
     {
-      eraseAt(0);
+      remove(0);
     }
   }
 
-  void CompositeShape::popBack()
+  void CompositeShape::dropLast()
   {
     if (count_ > 0)
     {
-      eraseAt(count_ - 1);
+      remove(count_ - 1);
     }
   }
 
-  void CompositeShape::eraseAll() noexcept
+  void CompositeShape::clear() noexcept
   {
     for (std::size_t i = 0; i < count_; ++i)
     {
@@ -282,12 +282,12 @@ namespace zaytseva
     count_ = 0;
   }
 
-  std::size_t CompositeShape::getSize() const noexcept
+  std::size_t CompositeShape::size() const noexcept
   {
     return count_;
   }
 
-  bool CompositeShape::isEmpty() const noexcept
+  bool CompositeShape::empty() const noexcept
   {
     return count_ == 0;
   }
